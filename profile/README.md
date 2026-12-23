@@ -1,68 +1,43 @@
-# Jandira Tech
+# Jandira Technologies
 
-The engineering vehicle behind **[Arthur Souza Rodrigues](https://github.com/arthrod)** — a lawyer who ships code.
+We make open-source tools for Word documents, and we publish the benchmark that tests them against Microsoft Word.
 
-We build the tooling under legal work — NER models, document pipelines, contract evals, redlining services — instead of describing it in a memo.
+<img src="https://raw.githubusercontent.com/jandira-tech/.github/main/profile/assets/redline.png" alt="A services agreement with tracked changes, drawn by Jubarte: deleted words struck through in red, inserted words underlined in blue, change bars in the margin" width="640">
 
-Based in **New York** and **São Paulo**. Building **[Cicero](https://arthur.law)** — a legal workbench that turns messy inputs (email threads, third-party paper, drafts, quick requests) into structured outputs.
+*Tracked changes in a DOCX, drawn by Jubarte without Word.*
 
----
+## Compare two Word files
 
-## What we work on
+```sh
+uvx --from jubarte-docx jubarte redline before.docx after.docx -o redline.docx
+```
 
-- **GLiNER for legal NER** — training, fine-tuning, ONNX export, Rust inference, benchmarking. End-to-end pipeline from FlashDeBERTa-based architectures down to runtime.
-- **PII detection & synthesis for pt-BR** — Brazilian Portuguese is under-served in privacy tooling; we build both detectors and realistic synthetic generators.
-- **Contract extraction & redlining** — clause extraction, docx round-trips, HTML↔DOCX conversion, diff-aware n8n nodes.
-- **SEC / EDGAR data infrastructure** — bulk pullers, parsers, doc-to-dict utilities.
-- **Legal-AI evaluation** — benchmark of contract-drafting AI vs. human lawyers (450 outputs, 72 surveyed lawyers).
+You get a Word document with real tracked changes that you can accept or reject. If you use Node, run `npx jubarte-redlines redline before.docx after.docx -o redline.docx`.
 
-## Stack we reach for
+## Projects
 
-`PyTorch` · `Transformers` · `ONNX` · `Rust` (inference) · `FastAPI` · `pydantic-ai` · `TypeScript` · `Astro` · `Cloudflare Workers` · `pt-BR NLP` · `docx / OOXML internals`
+| Project | What it does |
+|---|---|
+| [**Jubarte**](https://github.com/jandira-tech/jubarte) | Redlines DOCX files and converts them to PDF or PNG without Word. For Rust, Python, Node and the browser, with a command line, a Mac app and an MCP server. |
+| [**neurotic_docx_bench**](https://github.com/jandira-tech/neurotic_docx_bench) | Scores DOCX tools against Microsoft Word on 1,000 PDF conversions and 1,000 redlines, and tests them on hostile files. |
+| [**docx-validate**](https://github.com/jandira-tech/docx-validate) | Checks that generated DOCX and PPTX files are valid before Word has to open them. TypeScript. |
+| [**jubarte-pdf**](https://github.com/jandira-tech/jubarte-pdf) | Converts DOCX to PDF in one WebAssembly module, with no conversion server. |
+| [**Live Contracts**](https://github.com/jandira-tech/live-contracts) | Publishes material contracts as companies file them with the SEC. [Browse them](https://live-contracts.arthur.law). |
+| [**ptbr-sampler**](https://github.com/jandira-tech/ptbr-sampler) | Generates realistic synthetic Brazilian people and documents from 2022 census data. Python. |
 
----
+## We make a tool and the benchmark that ranks it
 
-## Featured projects
+You should know that before you read the scores. So:
 
-### GLiNER ecosystem
-- **[gliner-onnx-benchmark](https://github.com/arthrod/gliner-onnx-benchmark)** — benchmarks across ONNX runtimes
-- **[gliner-training-utils](https://github.com/arthrod/gliner-training-utils)** — training tooling
-- **[gliner2_finetune](https://github.com/arthrod/gliner2_finetune)** — fine-tuning recipes
-- **[ptbr_gliner_showcase](https://github.com/arthrod/ptbr_gliner_showcase)** — pt-BR demos
-- **[gliner-looong](https://github.com/arthrod/gliner-looong)** — long-context experiments
+- Jubarte's rows are marked †, and they can't win awards.
+- A document that a tool fails to convert counts as zero, for Jubarte too.
+- Maintainers can send the configuration they want tested. docx4j's did, and in the December 2026 edition it ranks above Jubarte in PDF conversion.
+- The code, the scores and the failures are public. [Read the results](https://jandira-tech.github.io/neurotic_docx_bench/edition-2026-12/).
 
-### Legal / SEC / PII
-- **[clause-extract](https://github.com/arthrod/clause-extract)** — clause-level extraction
-- **[sec-edgar-bulker](https://github.com/arthrod/sec-edgar-bulker)** — SEC EDGAR bulk fetching
-- **[sec-parser-2](https://github.com/arthrod/sec-parser-2)** · **[secdoctodict](https://github.com/arthrod/secdoctodict)** — parsing & structuring
-- **[amd_pii_generator](https://github.com/arthrod/amd_pii_generator)** · **[pii_showcase](https://github.com/arthrod/pii_showcase)** — pt-BR PII synthesis & detection
-- **[planalto_dot2dict](https://github.com/arthrod/planalto_dot2dict)** — Brazilian gov data utilities
-- **[contractrec](https://github.com/arthrod/contractrec)** · **[contract_translator](https://github.com/arthrod/contract_translator)** — contract tooling
-- **[Legal-Eaze](https://github.com/arthrod/Legal-Eaze)** · **[Tourcicero](https://github.com/arthrod/Tourcicero)**
-- **[tabajara-stemmer](https://github.com/arthrod/tabajara-stemmer)** — classic pt-BR stemmer
+If you think a score is wrong, or you want your tool added, [open an issue](https://github.com/jandira-tech/neurotic_docx_bench/issues).
 
-### Docx & document conversion
-- **[html-to-docx](https://github.com/arthrod/html-to-docx)** · **[html-to-docx2](https://github.com/arthrod/html-to-docx2)**
-- **[docx-validate](https://github.com/jandira-tech/docx-validate)** — DOCX validation
-- **[n8n-nodes-docx-diff](https://github.com/arthrod/n8n-nodes-docx-diff)** — diff nodes for n8n
-- **[redline-endpoint](https://github.com/arthrod/redline-endpoint)** — redlining as a service
+## Security
 
-### Dev tooling
-- **[claude-code-system-prompts](https://github.com/arthrod/claude-code-system-prompts)**
-- **[ai-pr-reviewer](https://github.com/arthrod/ai-pr-reviewer)**
-- **[modal-for-noobs](https://github.com/arthrod/modal-for-noobs)** — Modal helpers
+The benchmark includes hostile documents. When one makes a tool reach the network, we tell its maintainers privately and hold the case back from our reports. Two advisories have been published so far: [Gotenberg](https://github.com/gotenberg/gotenberg/security/advisories/GHSA-f6qc-32f9-m9cq), fixed in 9.13.0, and [docx4j](https://github.com/plutext/docx4j/security/advisories/GHSA-f54w-7x3c-3fvv), fixed in 17.3.8.
 
-### Practice management
-- **[app-gestao-advocacia](https://github.com/arthrod/app-gestao-advocacia)** — law-firm ops app
-
----
-
-## Beyond code
-
-12+ years in BigLaw and in-house. Cross-border US/Brazil practice — contracts, governance, privacy (LGPD), compliance, AI adoption, legal operations. Trilingual: English · Português · Español.
-
----
-
-## Find us
-
-[arthur.law](https://arthur.law) · [LinkedIn](https://linkedin.com/in/arthrod) · [Hugging Face](https://huggingface.co/arthrod) · `contact@arthur.law`
+Maintained by [Arthur Souza Rodrigues](https://github.com/arthrod) · [jandira.tech](https://www.jandira.tech) · [contact@jandira.tech](mailto:contact@jandira.tech)
