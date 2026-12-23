@@ -2,7 +2,7 @@
 
 We make open-source tools for Word documents, and we publish the benchmark that tests them against Microsoft Word.
 
-<img src="https://raw.githubusercontent.com/jandira-tech/.github/main/profile/assets/tracked-changes.png" alt="A services agreement with tracked changes, drawn by Jubarte: deleted words struck through in red, inserted words underlined in blue, change bars in the margin" width="640">
+<img src="https://raw.githubusercontent.com/jandira-tech/.github/main/profile/assets/fees-redline.png" alt="Two clauses of a services agreement drawn by Jubarte. In the fees clause, forty-five days becomes thirty and one percent becomes 1.5: inserted words are underlined, deleted words are struck through, and a change bar marks the margin." width="640">
 
 *Tracked changes in a DOCX, drawn by Jubarte without Word.*
 
